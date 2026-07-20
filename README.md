@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Inkwell — Blog Platform
+
+A refined editorial blog platform built with **Next.js 16 (App Router)**, **TypeScript**, **Zustand**, and **Tailwind CSS v4**.
+
+No backend — all data is persisted in `localStorage` (users, blogs) and `sessionStorage` (active session).
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| **Next.js 16** (App Router) | Framework, routing, SSR/SSG |
+| **TypeScript** | Strict typing, no `any` |
+| **Tailwind CSS v4** | Styling with custom design tokens |
+| **Zustand** | State management |
+| **react-hook-form** + **Zod** | Form handling & validation |
+| **lucide-react** | Icons |
+
+## Features
+
+- **Authentication** — Register, login, logout with email & password
+- **Route Protection** — Unauthorized users redirected to `/login`, authenticated users can't access `/login` or `/register`
+- **Blog CRUD** — Create, read, update, delete blog posts
+- **Author Ownership** — Edit/Delete only for the post author
+- **View Counter** — Incremented on each post visit
+- **Search** — Filter posts by title (debounced)
+- **Sort** — By date or views (ascending/descending)
+- **Responsive** — Mobile-first design with hamburger menu
+- **Error Handling** — Error boundaries, 404 page, loading skeletons
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- **Node.js** 18.17+ 
+- **npm** 9+
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/Dan1lenko/my-blog-app.git
+cd my-blog-app
+
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                      # Next.js App Router (pages & layouts only)
+│   ├── (auth)/               # Auth route group (login, register)
+│   ├── blogs/                # Blog routes (list, detail, create, edit)
+│   ├── layout.tsx            # Root layout (fonts, Header + Navbar)
+│   ├── page.tsx              # Root redirect → /blogs
+│   ├── loading.tsx           # Global loading skeleton
+│   ├── error.tsx             # Global error boundary
+│   └── not-found.tsx         # 404 page
+├── components/
+│   ├── ui/                   # Reusable UI primitives (Button, Input, Card, Modal, etc.)
+│   ├── shared/               # Layout components (Header, Navbar, Guards, SearchBar, etc.)
+│   ├── LoginForm.tsx         # Login form component
+│   ├── RegisterForm.tsx      # Register form component
+│   ├── BlogList.tsx          # Blog list with search & sort
+│   ├── BlogCard.tsx          # Individual blog card
+│   ├── BlogDetail.tsx        # Full blog post view
+│   ├── BlogForm.tsx          # Create/edit blog form
+│   └── DeleteBlogButton.tsx  # Delete with confirmation modal
+├── lib/                      # Utilities (storage, validation, date formatting, ID generation)
+├── hooks/                    # Custom hooks (useAuth, useBlogs)
+├── store/                    # Zustand stores (authStore, blogStore)
+├── types/                    # TypeScript interfaces (User, Blog)
+└── styles/                   # Global CSS with Tailwind design tokens
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Design
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Dark editorial / magazine-style theme** with:
 
-## Deploy on Vercel
+- **Playfair Display** serif font for headings
+- **Inter** sans-serif for body text
+- **Amber/gold** (`#e2a84b`) accent color
+- Gradient accent lines, smooth transitions, backdrop blur
+- Custom scrollbar, selection styles, skeleton loading states
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Script | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm start` | Start production server |
+| `npm run lint` | Run ESLint |
