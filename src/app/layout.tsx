@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
+import Header from "@/components/shared/Header";
+import Navbar from "@/components/shared/Navbar";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -31,7 +33,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-surface-primary text-text-primary font-body antialiased">
-        {children}
+        <Header>
+          <Navbar />
+        </Header>
+        <main>{children}</main>
       </body>
     </html>
   );
